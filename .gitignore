@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Local settings (.env.example is committed)
+.env
+.env*.local
+
+# Next.js build output and TypeScript's
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# The database, uploads, visitor sandboxes and relay snapshots (DATA_DIR)
+/storage/
+
+# Test output (the Azure pipeline publishes test-results*/e2e-junit-results.xml)
+/test-results/
+/test-results-dev/
+/playwright-report/
+/playwright-report-dev/
+/blob-report/
+/playwright/.cache/
+
+# Logs and editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.pem

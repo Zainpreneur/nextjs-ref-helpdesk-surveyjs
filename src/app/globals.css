@@ -1,0 +1,86 @@
+/* The site stylesheet: Tailwind CSS v4 with Preflight (shadcn/ui needs it), the SurveyJS site's design from
+   shared/ui/theme.css, then shadcn's tokens set to the SurveyJS brand. Light mode only: the reference has no dark mode.
+   The SurveyJS styles (survey-core, Creator, Dashboard and the shadcn adapter) load in each page type's client
+   component, after this file. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* The design tokens, base rules, scrollbars, highlights and marquee every platform shares (Lato, the grays, the
+   SurveyJS colours). Its @theme static block also sets --color-primary, --color-foreground and --color-destructive
+   for the Tailwind adapter; the @theme inline block below maps them to shadcn's tokens, which take the same values. */
+@import "../../shared/ui/theme.css";
+
+/* The pages, and the shared modules, which set classes too */
+@source "../**/*.tsx";
+@source "../../shared/ui/*.js";
+
+/* shadcn/ui's tokens (base-nova, neutral), with the SurveyJS brand: #19b394 for primary and ring, the SurveyJS red,
+   the reference's text colour and Lato. The SurveyJS shadcn adapter reads the same variables, so the forms,
+   Creator and the Dashboard take the brand from here. */
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: var(--color-gray-800);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--color-gray-800);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--color-gray-800);
+  --primary: var(--color-sjs);
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: var(--color-sjs-red);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: var(--color-sjs);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+}
+
+/* The utilities (bg-primary, text-muted-foreground…) read shadcn's variables. --font-sans stays theme.css's Lato. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
